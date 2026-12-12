@@ -16,9 +16,8 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { getMyPayments, type Payment } from "@/lib/services/api"
-import { formatMoney } from "@/lib/utils"
+import { money } from "@/lib/utils"
 
-const money = (n?: number) => `৳${Number(n ?? 0).toLocaleString()}`
 const fmtDateTime = (d: string) =>
   new Date(d).toLocaleString(undefined, {
     day: "numeric",
@@ -171,7 +170,7 @@ export function PaymentHistory() {
                   <TableCell>{p.technicianName ?? "—"}</TableCell>
                   <TableCell>
                     <span className="font-semibold text-amber-800">
-                      {formatMoney(p.amount)}
+                      {money(p.amount)}
                     </span>
                   </TableCell>
                   <TableCell>
@@ -235,7 +234,7 @@ export function PaymentHistory() {
                 Total paid
               </p>
               <p className="text-lg font-semibold text-amber-950">
-                {formatMoney(total)}
+                {money(total)}
               </p>
             </div>
             <Badge className="bg-amber-100 text-amber-900 hover:bg-amber-100">

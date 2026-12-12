@@ -28,6 +28,7 @@ import {
 import { toast } from "sonner"
 import { getTokenFromClient } from "@/lib/getTokenFromClient"
 import EditServiceModal from "./edit-service-modal"
+import { money } from "@/lib/utils"
 
 type ApprovalStatus = "pending" | "approved" | "rejected"
 
@@ -72,11 +73,6 @@ const STATUS_STYLES: Record<
     className: "border-red-600/30 bg-red-600/10 text-red-700 dark:text-red-400",
   },
 }
-
-export const usd = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-})
 
 export function MyServicesTable({
   services: initialServices,
@@ -228,7 +224,7 @@ export function MyServicesTable({
                     {service.title}
                   </TableCell>
                   <TableCell>{service.category}</TableCell>
-                  <TableCell>{usd.format(service.basePrice)}</TableCell>
+                  <TableCell>{money(service.basePrice)}</TableCell>
                   <TableCell>
                     <Badge variant="outline" className={status.className}>
                       {status.label}

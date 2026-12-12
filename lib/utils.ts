@@ -7,3 +7,6 @@ export function formatMoney(amount: number): string {
     minimumFractionDigits: 2,
   }).format(amount)
 }
+
+export const money = (n?: number | null) =>
+  `৳${Number(n ?? 0).toLocaleString()}`

@@ -1,6 +1,5 @@
-// app/dashboard/customer/page.tsx
+import { CustomerOverview } from "@/components/overview/customer-overview"
 import type { Metadata } from "next"
-import StatsOverview from "@/components/dashboard/stats-overview"
 
 export const metadata: Metadata = {
   title: "Customer Dashboard",
@@ -8,6 +7,11 @@ export const metadata: Metadata = {
     "Overview of your service requests, active jobs and completed jobs.",
 }
 
-export default function CustomerDashboardPage() {
-  return <StatsOverview role="customer" />
+// The dashboard layout already provides <main> and the page title in the header.
+export default function CustomerOverviewPage() {
+  return (
+    <div className="mx-auto max-w-7xl">
+      <CustomerOverview />
+    </div>
+  )
 }

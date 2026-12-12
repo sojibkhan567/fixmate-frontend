@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Service } from "@/types/services"
-import { usd } from "@/components/services/my-services-table"
+import { money } from "@/lib/utils"
 
 export function ServiceCard({ service }: { service: Service }) {
   return (
@@ -54,7 +54,7 @@ export function ServiceCard({ service }: { service: Service }) {
         <div>
           <p className="text-xs text-stone-500">Starting from</p>
           <p className="text-xl font-bold text-stone-900">
-            {usd.format(service.basePrice)}
+            {money(service.basePrice)}
           </p>
         </div>
         {/* Base UI: use `render` instead of Radix's `asChild` */}

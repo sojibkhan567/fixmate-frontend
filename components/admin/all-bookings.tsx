@@ -18,7 +18,7 @@ import {
   type BookingFilter,
 } from "@/lib/services/api"
 import { Booking, BookingStatus } from "@/types/bookings"
-import { formatMoney } from "@/lib/utils"
+import { money } from "@/lib/utils"
 
 const STATUS: Record<BookingStatus, { label: string; className: string }> = {
   requested: { label: "Requested", className: "bg-amber-100 text-amber-900" },
@@ -45,7 +45,6 @@ const FILTERS: { key: BookingFilter; label: string }[] = [
   { key: "cancelled", label: "Cancelled" },
 ]
 
-const money = (n?: number | null) => `৳${Number(n ?? 0).toLocaleString()}`
 const fmtDate = (d: string) =>
   new Date(`${d}T00:00:00`).toLocaleDateString(undefined, {
     day: "numeric",
@@ -212,7 +211,7 @@ export function AllBookings() {
                     <PaymentBadge b={b} />
                   </TableCell>
                   <TableCell className="font-semibold whitespace-nowrap text-amber-800">
-                    {formatMoney(amountOf(b))}
+                    {money(amountOf(b))}
                   </TableCell>
                 </TableRow>
               ))}

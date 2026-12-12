@@ -255,3 +255,65 @@ export async function getMyPayments(): Promise<Payment[]> {
   if (!res.ok) throw new Error("Failed to load payments")
   return res.json()
 }
+
+/* ---------------- Dashboard overview ---------------- */
+
+export type StatusCounts = Record<BookingStatus, number>
+export type MonthPoint = { label: string; value: number }
+
+export type CustomerOverviewData = {
+  stats: {
+    total: number
+    active: number
+    completed: number
+    awaitingPayment: number
+    totalSpent: number
+  }
+  byStatus: StatusCounts
+  monthly: MonthPoint[] // spending per month
+  recent: Booking[]
+}
+
+export type TechnicianOverviewData = {
+  stats: {
+    total: number
+    newRequests: number
+    activeJobs: number
+    completed: number
+    earnings: number
+  }
+  byStatus: StatusCounts
+  monthly: MonthPoint[] // earnings per month
+  recent: Booking[]
+}
+
+export type AdminOverviewData = {
+  stats: {
+    users: number
+    technicians: number
+    services: number
+    pendingServices: number
+    bookings: number
+    revenue: number
+  }
+  byStatus: StatusCounts
+  servicesByApproval: { pending: number; approved: number; rejected: number }
+  revenueMonthly: MonthPoint[]
+  bookingsMonthly: MonthPoint[]
+}
+
+/** GET /overview/:role */
+export async function getOverview<T>(
+  role: "customer" | "technician" | "admin"
+): Promise<T> {
+  const token = await getTokenFromClient()
+  const res = await fetch(`${API_URL}/overview/${role}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  })
+  if (!res.ok) throw new Error("Failed to load overview")
+  return res.json()
+}

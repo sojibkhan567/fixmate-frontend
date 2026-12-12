@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/table"
 import { TransactionId } from "@/components/payments/payment-history"
 import { getAdminTransactions, type Payment } from "@/lib/services/api"
-import { formatMoney } from "@/lib/utils"
+import { money } from "@/lib/utils"
 
 const fmtDateTime = (d: string) =>
   new Date(d).toLocaleString(undefined, {
@@ -130,7 +130,7 @@ export function Transactions() {
                     </p>
                   </TableCell>
                   <TableCell className="font-semibold whitespace-nowrap text-amber-800">
-                    {formatMoney(p.amount)}
+                    {money(p.amount)}
                   </TableCell>
                   <TableCell>
                     <TransactionId id={p.transactionId} />
@@ -158,7 +158,7 @@ export function Transactions() {
                   </p>
                 </div>
                 <span className="shrink-0 font-semibold text-amber-800">
-                  {formatMoney(p.amount)}
+                  {money(p.amount)}
                 </span>
               </div>
               <TransactionId id={p.transactionId} />
@@ -193,7 +193,7 @@ export function Transactions() {
             </p>
             {data ? (
               <p className="mt-1 text-3xl font-semibold tracking-tight text-amber-950">
-                {formatMoney(data.totalRevenue)}
+                {money(data.totalRevenue)}
               </p>
             ) : (
               <Skeleton className="mt-1 h-9 w-40" />
@@ -207,7 +207,6 @@ export function Transactions() {
           </div>
         </div>
       </div>
-
       {content}
     </section>
   )

@@ -1,6 +1,6 @@
 // app/dashboard/admin/page.tsx
+import { AdminOverview } from "@/components/overview/admin-overview"
 import type { Metadata } from "next"
-import StatsOverview from "@/components/dashboard/stats-overview"
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
@@ -8,6 +8,11 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-export default function AdminDashboardPage() {
-  return <StatsOverview role="admin" />
+// The dashboard layout already provides <main> and the page title in the header.
+export default function AdminOverviewPage() {
+  return (
+    <div className="mx-auto max-w-7xl">
+      <AdminOverview />
+    </div>
+  )
 }

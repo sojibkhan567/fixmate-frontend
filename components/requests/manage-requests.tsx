@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/dialog"
 import { getTechnicianRequests, updateBookingStatus } from "@/lib/services/api"
 import { Booking, BookingStatus } from "@/types/bookings"
-import { formatMoney } from "@/lib/utils"
+import { money } from "@/lib/utils"
 
 const STATUS: Record<BookingStatus, { label: string; className: string }> = {
   requested: { label: "Requested", className: "bg-amber-100 text-amber-900" },
@@ -355,8 +355,8 @@ export function ManageRequests() {
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {b.status === "completed"
-                        ? `Final ${formatMoney(b.finalAmount)}`
-                        : `Base ${formatMoney(b.basePrice)}`}
+                        ? `Final ${money(b.finalAmount)}`
+                        : `Base ${money(b.basePrice)}`}
                     </p>
                   </TableCell>
 
@@ -398,8 +398,8 @@ export function ManageRequests() {
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {b.status === "completed"
-                      ? `Final ${formatMoney(b.finalAmount)}`
-                      : `Base ${formatMoney(b.basePrice)}`}
+                      ? `Final ${money(b.finalAmount)}`
+                      : `Base ${money(b.basePrice)}`}
                   </p>
                 </div>
                 <StatusBadge b={b} />
@@ -510,7 +510,7 @@ export function ManageRequests() {
               <p className="text-sm text-destructive">{amountError}</p>
             ) : (
               <p className="text-xs text-muted-foreground">
-                Base price: {formatMoney(completeTarget?.basePrice as number)}
+                Base price: {money(completeTarget?.basePrice as number)}
               </p>
             )}
           </div>

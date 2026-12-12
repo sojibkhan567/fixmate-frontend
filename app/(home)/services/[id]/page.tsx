@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { RequestRepair } from "@/components/home/services/request-repair"
 import { Separator } from "@/components/ui/separator"
+import { money } from "@/lib/utils"
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -26,7 +27,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
     {
       icon: Tag,
       label: "Starting price",
-      value: `$ ${Number(service.basePrice).toLocaleString()}`,
+      value: money(service.basePrice),
     },
     {
       icon: Clock,

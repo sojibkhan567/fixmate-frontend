@@ -2,9 +2,9 @@ import Link from "next/link"
 import { UserRound } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { formatMoney } from "@/lib/utils"
 import { Service } from "@/types/services"
 import { categoryIcon } from "@/lib/demo-data"
+import { money } from "@/lib/utils"
 
 export function ServiceCard({ service }: { service: Service }) {
   const Icon = categoryIcon(service.category)
@@ -53,7 +53,7 @@ export function ServiceCard({ service }: { service: Service }) {
           <div className="leading-tight">
             <p className="text-xs text-muted-foreground">Starting price</p>
             <p className="text-xl font-semibold text-amber-700">
-              {formatMoney(service.basePrice)}
+              {money(service.basePrice)}
             </p>
           </div>
           <Button

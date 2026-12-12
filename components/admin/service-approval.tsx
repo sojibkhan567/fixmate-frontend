@@ -24,7 +24,7 @@ import {
 } from "@/components/ui/dialog"
 import { getAdminServices, setServiceApproval } from "@/lib/services/api"
 import { Service } from "@/types/services"
-import { formatMoney } from "@/lib/utils"
+import { money } from "@/lib/utils"
 
 type Status = "pending" | "approved" | "rejected"
 type Filter = Status | "all"
@@ -48,7 +48,6 @@ const statusOf = (s: Service): Status =>
     ? s.approvalStatus
     : "pending") as Status
 
-const money = (n?: number) => `৳${Number(n ?? 0).toLocaleString()}`
 const fmtDate = (d?: string) =>
   d
     ? new Date(d).toLocaleDateString(undefined, {
@@ -76,6 +75,7 @@ export function ServiceApproval() {
   }, [])
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     load()
   }, [load])
 
@@ -297,7 +297,7 @@ export function ServiceApproval() {
                     </p>
                   </TableCell>
                   <TableCell className="font-medium whitespace-nowrap">
-                    {formatMoney(s.basePrice)}
+                    {money(s.basePrice)}
                   </TableCell>
                   <TableCell className="whitespace-nowrap">
                     {fmtDate(s.createdAt || s.updatedAt)}

@@ -27,7 +27,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import { getTokenFromClient } from "@/lib/getTokenFromClient"
-import { toast } from "react-toastify"
+import { toast } from "sonner"
 
 export type Role = "customer" | "technician" | "admin"
 

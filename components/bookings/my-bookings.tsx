@@ -30,7 +30,7 @@ import {
 } from "@/lib/bookings/api"
 import { Booking, BookingStatus } from "@/types/bookings"
 import { toast } from "sonner"
-import { formatMoney } from "@/lib/utils"
+import { money } from "@/lib/utils"
 
 const STATUS: Record<BookingStatus, { label: string; className: string }> = {
   requested: { label: "Requested", className: "bg-amber-100 text-amber-900" },
@@ -231,10 +231,10 @@ export function MyBookings() {
   const Amount = ({ b }: { b: Booking }) => (
     <div className="leading-tight">
       <p className="mb-1 text-sm text-muted-foreground">
-        Base {formatMoney(b.basePrice)}
+        Base {money(b.basePrice)}
       </p>
       {b.finalAmount != null && (
-        <p className="font-medium">Final {formatMoney(b.finalAmount)}</p>
+        <p className="font-medium">Final {money(b.finalAmount)}</p>
       )}
     </div>
   )
