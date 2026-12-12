@@ -25,8 +25,8 @@ import {
   type StatusFilter,
 } from "@/types/services"
 import { updateServiceStatus } from "@/lib/services/action"
-import { toast } from "react-toastify"
-import { usd } from "./my-services-table"
+import { toast } from "sonner"
+import { money } from "@/lib/utils"
 
 type Decision = "approved" | "rejected"
 
@@ -142,9 +142,7 @@ export function ServicesTable({ services, statusFilter, hasFilters }: Props) {
                 <TableCell className="text-sm">
                   {formatDate(s.updatedAt || s.createdAt)}
                 </TableCell>
-                <TableCell className="text-sm">
-                  {usd.format(s.basePrice)}
-                </TableCell>
+                <TableCell className="text-sm">{money(s.basePrice)}</TableCell>
                 <TableCell>
                   <StatusBadge status={s.approvalStatus} />
                 </TableCell>
