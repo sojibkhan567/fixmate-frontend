@@ -317,3 +317,77 @@ export async function getOverview<T>(
   if (!res.ok) throw new Error("Failed to load overview")
   return res.json()
 }
+
+/* ---------------- Technician: my services create/edit for dashboard ---------------- */
+
+export type ServicePayload = {
+  title: string
+  category: string
+  description: string
+  basePrice: number
+  estimatedDuration: string
+  serviceMode: string
+  serviceArea: string
+  image: string
+  isAvailable: boolean
+}
+
+/** GET /technician/services → this technician's services (newest first) */
+export async function getMyServices(): Promise<Service[]> {
+  const token = await getTokenFromClient()
+  const res = await fetch(`${API_URL}/technician/services`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  })
+  if (!res.ok) throw new Error("Failed to load services")
+  return res.json()
+}
+
+/** GET /technician/services/:id → one own service, or null if it doesn't exist / isn't yours */
+export async function getMyService(id: string): Promise<Service | null> {
+  const token = await getTokenFromClient()
+  const res = await fetch(`${API_URL}/technician/services/${id}`, {
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  })
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error("Failed to load service")
+  return res.json()
+}
+
+/** POST /technician/services → creates a service (starts as "pending") */
+export async function createService(payload: ServicePayload) {
+  console.log(payload)
+  const token = await getTokenFromClient()
+  const res = await fetch(`${API_URL}/technician/services`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  })
+  const data = await res.json().catch(() => ({}))
+  return { ok: res.ok, status: res.status, data }
+}
+
+/** PUT /technician/services/:id → edits an own service (goes back to "pending") */
+export async function updateService(id: string, payload: ServicePayload) {
+  const token = await getTokenFromClient()
+  const res = await fetch(`${API_URL}/technician/services/${id}`, {
+    method: "PUT",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+  })
+  const data = await res.json().catch(() => ({}))
+  return { ok: res.ok, status: res.status, data }
+}
