@@ -31,6 +31,5 @@ export function useServices(queryString: string) {
 
     return () => controller.abort()
   }, [queryString, attempt])
-  console.log(services)
   return { services, loading, error, retry: () => setAttempt((a) => a + 1) }
 }

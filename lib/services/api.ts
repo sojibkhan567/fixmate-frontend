@@ -335,7 +335,7 @@ export type ServicePayload = {
 /** GET /technician/services → this technician's services (newest first) */
 export async function getMyServices(): Promise<Service[]> {
   const token = await getTokenFromClient()
-  const res = await fetch(`${API_URL}/technician/services`, {
+  const res = await fetch(`${API_URL}/technician/services/all`, {
     headers: {
       Authorization: `Bearer ${token}`,
       "Content-Type": "application/json",
@@ -363,7 +363,6 @@ export async function getMyService(id: string): Promise<Service | null> {
 
 /** POST /technician/services → creates a service (starts as "pending") */
 export async function createService(payload: ServicePayload) {
-  console.log(payload)
   const token = await getTokenFromClient()
   const res = await fetch(`${API_URL}/technician/services`, {
     method: "POST",
@@ -387,6 +386,35 @@ export async function updateService(id: string, payload: ServicePayload) {
       "Content-Type": "application/json",
     },
     body: JSON.stringify(payload),
+  })
+  const data = await res.json().catch(() => ({}))
+  return { ok: res.ok, status: res.status, data }
+}
+
+/** PATCH /technician/services/:id/availability → open / pause bookings for a service */
+export async function setServiceAvailability(id: string, isAvailable: boolean) {
+  const token = await getTokenFromClient()
+  const res = await fetch(`${API_URL}/technician/services/${id}/availability`, {
+    method: "PATCH",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ isAvailable }),
+  })
+  const data = await res.json().catch(() => ({}))
+  return { ok: res.ok, status: res.status, data }
+}
+
+/** DELETE /technician/services/:id (409 while the service has an open booking) */
+export async function deleteService(id: string) {
+  const token = await getTokenFromClient()
+  const res = await fetch(`${API_URL}/technician/services/${id}`, {
+    method: "DELETE",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
   })
   const data = await res.json().catch(() => ({}))
   return { ok: res.ok, status: res.status, data }

@@ -39,7 +39,7 @@ export const CATEGORIES: Category[] = [
     },
   },
   {
-    name: "Laptop & PC",
+    name: "Mobile & Laptop",
     icon: Laptop,
     blurb:
       "Slow, overheating or not booting? Hardware and software repair for laptops and desktops.",

@@ -1,6 +1,17 @@
-import { Home, Store } from "lucide-react"
+import { Home, Truck, Wrench, type LucideIcon } from "lucide-react"
+import {
+  SERVICE_CATEGORIES,
+  SERVICE_MODES,
+} from "@/lib/validations/service-schema"
 
-export type ServiceMode = "home_visit" | "shop_dropoff"
+/*
+ * Filter options for the Services page.
+ * The categories and modes come from the SAME lists the technician's Add / Edit Service form
+ * uses (lib/validations/service-schema.ts), so a filter value always matches what is saved
+ * in the database, and the two can never drift apart.
+ */
+
+export type ServiceMode = (typeof SERVICE_MODES)[number] // "On-site" | "Pickup & Drop" | "Workshop"
 
 export interface Service {
   _id: string
@@ -8,25 +19,22 @@ export interface Service {
   category: string
   serviceMode: ServiceMode
   serviceArea: string
-  startingPrice: number
-  image?: string // or images[0]
+  basePrice: number // was startingPrice: services are saved with basePrice
+  image?: string
+  technicianName?: string
   technician?: { name: string } | null
 }
 
 export const CATEGORY_ITEMS = [
   { value: "all", label: "All categories" },
-  { value: "AC", label: "AC Repair" },
-  { value: "Electrical", label: "Electrical" },
-  { value: "Plumbing", label: "Plumbing" },
-  { value: "Appliance Repair", label: "Appliance Repair" },
-  { value: "Mobile & Laptop", label: "Mobile & Laptop" },
-  { value: "Cleaning", label: "Cleaning" },
+  ...SERVICE_CATEGORIES.map((c) => ({ value: c, label: c })),
+  // → Smartphone, Laptop & PC, AC, Refrigerator, TV, Washing Machine, Electrical
 ]
 
 export const MODE_ITEMS = [
   { value: "all", label: "Any service mode" },
-  { value: "Home Visit", label: "Home Visit" },
-  { value: "Shop Drop-off", label: "Shop Drop-off" },
+  ...SERVICE_MODES.map((m) => ({ value: m, label: m })),
+  // → On-site, Pickup & Drop, Workshop
 ]
 
 export const SORT_ITEMS = [
@@ -37,15 +45,13 @@ export const SORT_ITEMS = [
 
 export const MODE_META: Record<
   ServiceMode,
-  { label: string; icon: typeof Home }
+  { label: string; icon: LucideIcon }
 > = {
-  home_visit: { label: "Home Visit", icon: Home },
-  shop_dropoff: { label: "Shop Drop-off", icon: Store },
+  "On-site": { label: "On-site", icon: Home },
+  "Pickup & Drop": { label: "Pickup & Drop", icon: Truck },
+  Workshop: { label: "Workshop", icon: Wrench },
 }
 
-export const formatPrice = (n: number) =>
-  new Intl.NumberFormat("en-BD", {
-    style: "currency",
-    currency: "BDT",
-    maximumFractionDigits: 0,
-  }).format(n)
+/** Safe lookup for old records whose mode isn't one of the three current values */
+export const modeMeta = (mode: string) =>
+  MODE_META[mode as ServiceMode] ?? { label: mode, icon: Wrench }

@@ -406,7 +406,7 @@ export function ServiceForm({ service }: { service?: Service }) {
       <footer className="flex flex-wrap justify-end gap-3 border-t border-amber-100 bg-amber-50/40 px-5 py-4">
         <Button
           nativeButton={false}
-          render={<Link href="/dashboard/technician/services" />}
+          render={<Link href="/dashboard/technician/my-services" />}
           variant="outline"
           disabled={busy}
         >
